@@ -1,0 +1,337 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.86in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,xcolor,fancyhdr}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=black,urlcolor=blue]{hyperref}
+\definecolor{ink}{RGB}{20,65,82}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}Ronak Patel \quad / \quad Avon Labs}
+\fancyhead[R]{\small\color{ink}Algorithmic monoculture and liquidity}
+\fancyfoot[C]{\thepage}
+\newtheorem{thm}{Theorem}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\code}[1]{\texttt{#1}}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\scshape Superintelligence and the Global Economy \quad III}\\[14pt]
+{\LARGE\bfseries\color{ink} Algorithmic Monoculture in Financial Markets\\[5pt]}
+{\Large Price Discovery, Liquidity Freezes, and Fire Sales}\\[14pt]
+{\large Ronak Patel}\\Avon Labs
+\end{center}
+\begin{abstract}
+A market can absorb increasingly large orders while prices remain systematically imprecise. In a Gaussian auction with multiple traders, increasing the common share of forecast error leaves each trader's order coefficient unchanged and reduces price impact. With a fixed number of independent forecasting models, residual uncertainty stays strictly positive even with arbitrarily many traders. A separate binary dealer market exhibits a different discontinuity. When informed arrivals are sufficiently scarce relative to potential liquidity demand, improving informed accuracy can eliminate an attracting positive participation equilibrium at strictly positive volume. Restoring that equilibrium may leave a frozen market frozen. In the deleveraging model, $W$ is not row-normalized. More overlap increases aggregate exposure, amplifying common losses. Normalizing each row would make the convergence threshold independent of overlap. We derive separate sharp limits for convergence and capital preservation. These are conditional results for three stylized markets. The mathematical supplement proves the deterministic equilibrium, limit, adjustment, and propagation results in Lean.
+\end{abstract}
+\noindent\textbf{Keywords}\quad market microstructure, information aggregation, adverse selection, algorithmic monoculture, systemic risk \qquad \textbf{JEL}\quad D82, G01, G14
+
+\section{Introduction}
+Consider two changes to a global trading desk. It can replace ten independent forecasts with ten deployments of a single forecast, or it can improve the accuracy with which its systems classify incoming news. The first change alters dependence across desks. The second alters the information advantage over a liquidity supplier. Neither change is measured well by a count of automated orders.
+
+We model superintelligence through highly precise signals, accurate classification and common decision systems. No cognitive capability is inferred from these parameters. The economic question is which quantities remain scarce as the number or accuracy of decision makers rises. The answers are independent information, willing counterparties and loss-absorbing capital. Each has a distinct observable implication, and a distinct threshold.
+
+\section{Prior work and model boundaries}
+Kyle's pricing rule \cite{kyle} anchors the auction. We take the one-shot correlated-signal special case of Foster and Viswanathan \cite{fv}. The first auction is also the last, so traders have no continuation value from concealing information. Back, Cao and Willard \cite{bcw} study related competition in continuous time. Caball\'e and Krishnan \cite{ck} treat multiple securities, and Holden and Subrahmanyam \cite{hs} study long-lived information. Our exchangeable covariance rows yield explicit residual uncertainty formulas for common errors and replicated forecasts.
+
+Glosten and Milgrom \cite{gm} supply the conditional pricing rule. Pagano \cite{pagano} studies participation feedback through volatility, and Admati and Pfleiderer \cite{ap} study discretionary timing. Dow \cite{dow} already shows how wider spreads deter uninformed trading, raising the informed share and sustaining those spreads. For uniform trading benefits we classify all equilibria and basins of the clipped participation map. Its positive-volume fold produces hysteresis because restoring an active branch need not restart entry.
+
+We specialize the leverage-targeting fire-sale framework of Greenwood, Landier and Thesmar \cite{glt} to repeated rounds with symmetric overlap. Cifuentes, Ferrucci and Shin \cite{cfs} study contagion through asset prices and Duarte and Eisenbach \cite{de} measure fire-sale spillovers. Related channels include funding liquidity \cite{bp} and direct liabilities \cite{aot}. Our fixed diagonal lets total exposure grow with overlap. We derive the sharp capital condition $G<1-s/E$ and exhibit a single seed attaining the loss bound everywhere. The supplement supplies machine-checked proofs across all three models.
+
+Kleinberg and Raghavan \cite{kr} study correlated algorithmic decisions in selection markets. Dan\'ielsson, Macrae and Uthemann \cite{dmu} examine systemic risk from artificial intelligence in finance. We translate the common-decision concern into two different primitives, covariance of errors and overlap of loss transmission. We claim neither priority for linear equilibrium methods nor a causal estimate of the effect of deploying a forecasting system.
+
+\paragraph{Reading the three experiments.}
+The first market clears a continuous order against noise supply. The second quotes for one binary order drawn from a pool. The third marks portfolios after forced sales. A single desk might operate in all three environments, but the models do not share an endogenous price process. In particular, the third market's price-impact coefficient is a stress parameter, independent of the first market's equilibrium slope. Identifying them without a change of units and a theory of stressed order flow would create an unwarranted feedback.
+
+\paragraph{A useful distinction.}
+In the first experiment depth is the inverse slope of a pricing rule. In the second, liquidity is the mass of active uninformed orders. In the third, stability concerns the cumulative transmission of losses. An improvement in one quantity does not order the other two. The examples below give exact scales for each comparison.
+
+\section{A correlated information auction}
+Let the centered fundamental $v$, common error $\eta$, independent errors $\epsilon_i$ and noise order $u$ be mutually independent Gaussian variables, with respective variances $F>0$, $\rho t$, $(1-\rho)t$ and $U^2>0$, where $t=\sigma^2>0$, $U>0$, $0\leq\rho\leq1$. Degenerate errors are allowed. For $n\geq1$ traders the signal is $w_i=v+\eta+\epsilon_i$. Orders $x_i=\beta w_i$ execute at $P=\lambda Y$, where $Y=\sum_i x_i+u$. Agents maximize expected trading profits. The dealer sets $P=\E[v\mid Y]$.
+
+Write $D=F+t$ and let $B$ denote the sum of a row of the signal covariance matrix. Then
+\[
+ B=D+(n-1)(F+\rho t)=nF+[1+(n-1)\rho]t,\qquad
+ A=B+D=(n+1)F+[2+(n-1)\rho]t.
+\]
+In particular $A-B=D>0$. Gaussian projection gives $\E[v\mid w_i=w]=Fw/D$ and $\E[\sum_{j\ne i}w_j\mid w_i=w]=(B-D)w/D$. Only a scalar projection is needed even when the full signal vector is singular.
+
+\begin{thm}[Intensity invariance and profit]
+The unique symmetric linear equilibrium is
+\[
+ \beta_*=\frac{U}{\sqrt{nD}},\qquad
+ \lambda_*=\frac{F\sqrt{nD}}{UA}.
+\]
+Every signal type has a strict global best response. The posterior variance and total expected informed profit are
+\[
+ V_n=F\frac{F+[2+(n-1)\rho]t}{A},\qquad
+ \Pi_n=\frac{FU\sqrt{nD}}{A}=\lambda_*U^2 .
+\]
+\end{thm}
+\begin{proof}
+Multiply the conditional profit from order $y$ by $D$. The result is
+$y[(F-\lambda\beta(B-D))w-\lambda Dy]$.
+At $w=1$ this payoff is unbounded above for $\lambda<0$ (a positive quadratic term) and for $\lambda=0$ (a positive linear slope). Hence equilibrium requires $\lambda>0$. Optimality at $w=1$ requires $\lambda\beta A=F$, since moving to the vertex otherwise strictly increases profit. Conversely, this identity makes the scaled loss from any deviation exactly $\lambda D(y-\beta w)^2$. Thus $\beta>0$.
+
+The order covariance with $v$ is $n\beta F$ and its variance is $n\beta^2 B+U^2$. Equating the regression coefficient to $F/(\beta A)$ yields $n\beta^2(A-B)=U^2$. The positive root and its implied price satisfy both conditions. Subtracting $\lambda_* n\beta_* F$ from $F$ gives $V_n$. Finally, $\Cov(w_i,Y)=\beta_* B$, so aggregate profit is $n\beta_*(F-\lambda_*\beta_*B)=n\lambda_*\beta_*^2D$. This last expression equals the expected execution loss of noise orders.
+
+At fixed $n\geq2$, raising $\rho$ by $\Delta\rho>0$ adds $(n-1)t\Delta\rho>0$ to $A$. Thus $\lambda_*$ strictly decreases while $\beta_*$ stays constant. For $n=1$ neither changes.
+\end{proof}
+
+\section{How many distinct forecasts?}
+\begin{thm}[Depth and the information floor]
+Put $a=\rho t$ and $c=F+(2-\rho)t$. For every market size,
+\[
+ V_n=\frac{F(na+c)}{n(F+a)+c}>\frac{Fa}{F+a},\qquad
+ \lim_{n\to\infty}V_n=\frac{Fa}{F+a},\qquad
+ \lim_{n\to\infty}\lambda_*=0.
+\]
+Hence only $\rho=0$ gives perfect aggregation at fixed positive signal noise.
+\end{thm}
+\begin{proof}
+The excess over the floor is $F^2c/[(F+a)A]>0$. Dividing both numerator and denominator of $V_n$ by $n$ gives the limit. Doing so for the slope leaves a numerator proportional to $\sqrt{D/n}$. The common error survives even when the price response per unit order vanishes.
+\end{proof}
+
+\begin{cor}[Equal deployment blocks]
+Suppose $m$ independent errors of variance $t$ are each replicated $k$ times, $n=mk$. The posterior variance satisfies
+\[
+ V_{m,k}=\frac{F(kt+D)}{k(mF+t)+D}>\frac{Ft}{mF+t},
+ \qquad \lim_{k\to\infty}V_{m,k}=\frac{Ft}{mF+t}.
+\]
+\end{cor}
+\begin{proof}
+The sum of signals has variance $(mk)^2F+mk^2t$ because each error enters with coefficient $k$. Every covariance row sums to $mkF+kt$. Thus the auction proof applies with this row and the same $D$. There are $k-1$ copies among each agent's $n-1$ peers when $n>1$, giving average error correlation $(k-1)/(n-1)$. The direct variance calculation also covers $n=1$. Subtraction gives the positive excess $mF^2D/[(mF+t)(k(mF+t)+D)]$, which tends to zero.
+\end{proof}
+
+\begin{cor}[Precision limit]
+For fixed $n,\rho$ as $\sigma\downarrow0$,
+\[
+ (\beta_*,\lambda_*,V_n,\Pi_n)\longrightarrow
+ \left(\frac{U}{\sqrt{nF}},\,\frac{\sqrt{nF}}{U(n+1)},\,\frac{F}{n+1},\,\frac{U\sqrt{nF}}{n+1}\right).
+\]
+\end{cor}
+\begin{proof}
+Substitute $t=\sigma^2$ and use continuity at positive denominators. Competition among perfectly informed traders still faces noise orders at finite $n$.
+\end{proof}
+\noindent If only idiosyncratic noise disappears while common error variance $\kappa>0$ remains, the endpoint is instead $t=\kappa,\rho=1$. The large-market floor is then $F\kappa/(F+\kappa)$. A known additive bias could simply be subtracted. The floor concerns a random error unobserved by the dealer.
+
+\section{A dealer market with voluntary participation}
+A unit claim pays either zero or $V>0$ with equal probabilities. An informed order buys on a high signal and sells on a low signal, correct in either state with probability $q\in(1/2,1]$. Its exogenous arrival mass is $I>0$. Liquidity orders have independent equiprobable directions. Their trading benefit is uniform on $[0,H]$, $H>0$, independent of state and direction. Agents enter if their benefit covers the half-spread. Each quote conditions on one order with the original prior.
+
+For active mass $L$, the probability of a high payoff given a buy is $(qI+L/2)/(I+L)$. The bid follows by symmetry. Thus the ask exceeds $V/2$ by
+\[
+ h(L)=\frac{V(2q-1)I}{2(I+L)},\qquad S=2h(L).
+\]
+At $L=0$ informed traders are indifferent at their competitive quotes. We maintain the arrival and trading convention there. A freeze means the disappearance of uninformed participation.
+
+Let $L_0>0$ be potential mass. Set $x=L/L_0$, $\Psi=I/L_0$, $\Gamma=V(2q-1)/(2H)$. For compactness write $p=\Psi$ and $g=\Gamma$. Simultaneous participation updates use
+\[
+ T(x)=\max\{0,1-gp/(p+x)\},\quad
+ b=(1-p)/2,\quad C=(1+p)^2/(4p),\quad J=p(C-g).
+\]
+\begin{thm}[Complete freeze diagram]
+Zero is fixed exactly for $g\geq1$. For $0<p<1$ and $1<g<C$, there are exactly two additional fixed points $0<x_-=b-\sqrt J<b<x_+=b+\sqrt J<1$.
+At $g=C$ they coalesce at $b>0$. Above $C$ only zero survives. As $g\uparrow C$, high-branch mass tends to $L_0 b$.
+For $g<1$ the unique equilibrium is $x_+$ for any $p$. At $g=1$ the only possible positive solution is $1-p$. For $p\geq1$ and $g\geq1$ the market is frozen.
+\end{thm}
+\begin{proof}
+Evaluate $T(0)$. At a positive fixed point clipping is slack. Multiplication by $p+x$ gives
+\[
+ x^2-(1-p)x+p(g-1)=0,\qquad (x-b)^2=J=b^2-p(g-1).
+\]
+For $p<1$ and $1<g<C$, $0<J<b^2$ so both roots lie in $(0,2b)$. As $g$ rises to $C$, $\sqrt J$ tends to zero. Beyond $C$, $J<0$. For $g<1$ the roots have opposite signs. For $g=1$ factor out $x$. For $p\geq1,g\geq1$ the polynomial is positive on $x>0$. Every positive root is below one by the original equation.
+\end{proof}
+
+\section{Adjustment, discontinuity and recovery}
+\begin{thm}[Basins under repeated entry]
+For $x_{j+1}=T(x_j)$ from any $x_0\geq0$ the path converges to a fixed point. In the three-equilibrium region, initial mass below $x_-$ converges to zero and mass above it converges to $x_+$. At a positive equilibrium the local multiplier is $(1-x)/(p+x)$, above unity on the lower branch and below unity on the upper branch.
+\end{thm}
+\begin{proof}
+The map is increasing in the weak sense, continuous, and takes nonnegative inputs into $[0,1]$. The first step orders all subsequent steps. Monotone bounded convergence and continuity give a fixed limit. For $x>0$, $T(x)>x$ precisely when $(x-b)^2<J$. Below the lower root the path decreases. Between the roots it increases. Above the upper root it cannot cross that root by monotonicity. The positive fixed-point equation reduces $T'(x)=gp/(p+x)^2$ to the stated multiplier. Subtracting one gives $2(b-x)/(p+x)$.
+\end{proof}
+At the fold the multiplier equals one. Locally $(p+x)(T(x)-x)=p(C-g)-(x-b)^2$, the saddle-node normal form up to a positive factor. \emph{Fold dynamics (text proof).} At $g=C$ every positive state except $b$ moves down, by the identity where entry is positive and directly where it is clipped. Monotonicity keeps states above $b$ at least at $b$, so their fixed limit is $b$. States starting below $b$ can only converge to zero. Following the high branch to its end and then increasing $g$ through $C$ destroys mass $L_0 b$ in the limit. The quote is $h(L_0 x)=Hgp/(p+x)$. On the active branch it equals $H(1-x)$ and tends to $H(1-b)$ from the active side. Above $C$ the frozen quote is $Hg$, with right limit $HC>H(1-b)$. This statement concerns equilibrium selection under parameter changes, without a claim about calendar speed.
+
+\begin{thm}[Accuracy intervention]
+Suppose latency changes accuracy to $q-\delta>1/2$, $\delta\geq0$, with arrivals held fixed. For either target $z=C$ or $z=1$,
+\[
+ \Gamma_{\rm eff}<z\quad\Longleftrightarrow\quad
+ \delta>q-\left(\frac12+\frac{Hz}{V}\right).
+\]
+For $p<1$ starting above the fold, $z=C$ gives the infimum for restoring a strictly attracting positive branch. The target $z=1$ gives the infimum for recovery from zero without coordinated entry.
+\end{thm}
+\begin{proof}
+Multiply the load inequality by $2H$ and divide by $2V$. At $g=C$ the double root has unit multiplier and fails to attract from below. For $g<C$ the upper root lies above $b$ and attracts locally, including at $g=1$ where it equals $1-p$. At $g=1$ zero is still fixed. Strictly below one the unique positive fixed point attracts every starting state by convergence. Both strict targets are feasible since $Hz/V>0$.
+\end{proof}
+A tax paid only by liquidity traders reduces participation at a given quote. Treating such a tax as an accuracy reduction would require an additional behavioral channel.
+
+\section{Synchronized deleveraging}
+Each of $N\geq2$ institutions has equity $E>0$, assets $\ell E$, and target leverage $\ell>1$. A first loss $d$ reduces assets and equity equally. Selling assets to repay debt requires $\ell E-d-\ell(E-d)=(\ell-1)d$ to restore leverage. Take initial net losses $d_i^0=(\Delta_i-R)_+$ after a one-time external first-loss buffer $R>0$. Equity excludes this reserve. Define $\alpha>0$ as marginal dollar loss per dollar sold at full exposure. Further rounds obey
+\[
+ d^{j+1}=\xi W d^j,\qquad \xi=\alpha(\ell-1),\quad
+ W=(1-r)\mathrm{Id}_N+r\one\one^\top,\quad 0\leq r\leq1.
+\]
+Here $r$ measures overlap in liquidation exposures induced by common risk policies. Correlation of exogenous shocks alone cannot change this operator. We study a constant marginal response until equity exhaustion. Beyond that event the linear continuation only diagnoses instability.
+
+\begin{thm}[Exact stability radius]
+For the unnormalized matrix $W$ (fixed diagonal, increasing total exposure), let $M=1+(N-1)r$ and $G=\xi M$. The common and zero-sum modes of $W$ have eigenvalues $M$ and $1-r$. All loss series converge absolutely for every initial vector exactly when
+\[
+ G<1\quad\Longleftrightarrow\quad
+ \alpha<\frac{1}{\ell-1}\frac{1}{1+(N-1)r}.
+\]
+For $\|d^0\|_\infty\leq s$, cumulative loss per institution is then at most $s/(1-G)$, attained simultaneously for $d^0=s\one$.
+\end{thm}
+\begin{proof}
+The rank-one term maps a vector to its coordinate sum times $\one$. Constants and the kernel of summation span the space, the latter of dimension $N-1$. With nonnegative entries the maximum absolute row sum is $M$, attained on $\one$. Induction bounds the absolute size of wave $j$ by $sG^j$. Summing proves sufficiency, with equality for a common positive seed. If $G\geq1$ every common wave is at least the seed, so even finite sums eventually exceed any given equity. Solving the strict inequality gives the threshold.
+\end{proof}
+At full synchronization the impact boundary falls to $1/N$ of its zero-overlap value because $W$ is not row-normalized and overlap raises total exposure from $1$ to $N$ per row. With $W/M$ the common eigenvalue and maximum row sum would both equal one, giving the same impact boundary $1/(\ell-1)$ at every $r$. The stability conclusion is unconditional over initial vectors for the linear dynamics. Solvency needs a separate comparison with capital.
+
+\section{Capital limits and separation}
+\begin{thm}[Sharp leverage and overlap limits]
+For $0<s<E$, positive terminal equity for every nonnegative seed bounded by $s$ requires and suffices that $G<1-s/E$. For $z=1$ (convergence) or $z=1-s/E$ (robust solvency), the following restrictions are equivalent to $G<z$:
+\[
+ \ell<1+\frac{z}{\alpha M},\qquad
+ r<\frac{z/[\alpha(\ell-1)]-1}{N-1}.
+\]
+\end{thm}
+\begin{proof}
+Under contraction the smallest possible terminal equity is $E-s/(1-G)$ by the preceding theorem. Multiplication by the positive denominator gives the condition. With no contraction, the common seed reaches exhaustion. Solve for each control holding the other fixed, using positive $\alpha M$ and $N-1$.
+\end{proof}
+These are strict ceilings. A nonpositive overlap ceiling leaves no feasible overlap. A ceiling above one allows every feasible overlap. If an unbounded shock can strike, no leverage rule guarantees positive equity even before a second wave.
+
+\begin{cor}[Isolated solvency and common failure]
+For a common seed $s>0$, suppose
+\[
+ \alpha(\ell-1)<1-s/E,\qquad
+ 1\leq\alpha(\ell-1)[1+(N-1)r].
+\]
+Each institution survives in isolation and all survive with $r=0$. At overlap $r$ all reach exhaustion in finitely many waves.
+\end{cor}
+\begin{proof}
+At zero overlap the response is diagonal. Its geometric sum is strictly below equity. Under synchronization the first $k$ waves cost at least $ks$ per institution. Take an integer $k>E/s$.
+\end{proof}
+For $N=3$, $E=1$, $\ell=3$, $\alpha=1/4$, $\Delta_i=1/2$ and $R=1/4$, the net seed is $1/4$. At $r=0$ total loss is $1/2$. At $r=1$ the first three losses are $1/4,3/8,9/16$. Their sum $19/16$ crosses equity during the third round. The example stops at that crossing.
+
+\paragraph{What a circuit breaker must change.}
+A pause that merely delays each round leaves the sum unchanged. A rule that permanently scales induced sales by a factor $\theta$ replaces $G$ by $\theta G$ in the linear stress calculation. Such a rule requires financing for deferred debt reduction. The formulas do not establish that this financing exists.
+
+\section{Quantitative phase diagrams}
+All entries are analytical examples. They have no fitted parameters. In the auction set $F=t=1$, $U=2$. The slope $1/9$ at eight identical deployments accompanies a residual variance above one half. With independent errors the slope is higher and the residual variance is less than one third.
+\begin{center}
+\begin{tabular}{cccccc}
+\toprule
+$n$ & $\rho$ & $\beta_*$ & $\lambda_*$ & $V_n$ & $\Pi_n$\\\midrule
+2&0&1&$1/5$&$3/5$&$4/5$\\
+2&$1/2$&1&$2/11$&$7/11$&$8/11$\\
+2&1&1&$1/6$&$2/3$&$2/3$\\
+8&0&$1/2$&$2/11$&$3/11$&$8/11$\\
+8&$1/2$&$1/2$&$4/29$&$13/29$&$16/29$\\
+8&1&$1/2$&$1/9$&$5/9$&$4/9$\\\bottomrule
+\end{tabular}
+\end{center}
+For the dealer use $I=1,L_0=4,V=4,H=1$. Here $C=25/16$. Starting at perfect accuracy, the reduction must exceed $7/64$ to restore the attracting branch and $1/4$ to force re-entry from zero. At the fold the limiting loss of active mass is $4(3/8)=3/2$.
+\begin{center}
+\begin{tabular}{cccl}
+\toprule
+$q$&$\Gamma$&Fixed participation fractions&Phase\\\midrule
+$7/8$&$3/2$&$0,1/4,1/2$&Two attracting states\\
+$57/64$&$25/16$&$0,3/8$&Fold\\
+$1$&$2$&$0$&Freeze\\\bottomrule
+\end{tabular}
+\end{center}
+For the balance sheets of the preceding section, the interval $1/4\leq r<1/2$ separates convergence from strictly positive limiting capital. At its left endpoint equity approaches zero asymptotically.
+\begin{center}
+\begin{tabular}{cccl}
+\toprule
+$r$&$G$&Converges&Common-seed consequence\\\midrule
+0&$1/2$&Yes&$1/2$ terminal equity\\
+$1/4$&$3/4$&Yes&Zero limiting equity\\
+$1/2$&1&No&Exhaustion in four waves\\
+1&$3/2$&No&Exhaustion in three waves\\\bottomrule
+\end{tabular}
+\end{center}
+\paragraph{Interpretation.}
+Measuring liquidity only through the execution cost of a small order could miss a decline in information quality. A participation monitor would instead need the composition of arrivals and an estimate of the outside benefit distribution. Capital surveillance additionally requires evidence on overlap in marginal losses per unit sale. Common software adoption is insufficient to identify any of these quantities.
+
+\section{Formalization and reproducibility}
+{\raggedright Lean and Mathlib use version 4.33.1. The module directory is \code{AsiLiquidityFragility/}. A, D and C stand for \code{Auction.lean}, \code{Dealer.lean} and \code{Cascade.lean}. R denotes the root module \code{AsiLiquidityFragility.lean}. All declarations belong to the \code{Fragility} namespace.\par}
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular}{@{}p{.26\linewidth}c>{\raggedright\arraybackslash}p{.61\linewidth}@{}}
+\toprule
+Result&File&Lean declarations\\\midrule
+1. Auction&A&\code{accounting}, \code{strictResponse}, \code{responseFOC}, \code{auction}, \code{equilibrium}, \code{outcomes}, \code{impactDecreases}\\
+2. Floor and depth&A&\code{bridge}, \code{floorGap}, \code{discovery}, \code{diverse}, \code{monoculture}, \code{depth}\\
+3. Blocks&A&\code{cluster}, \code{clusterLimit}\\
+4. Precision&A&\code{precision}, \code{profitLimit}\\
+5. Participation&D&\code{quote}, \code{frozen}, \code{liquid}, \code{roots}, \code{twoBranches}, \code{collision}, \code{freeze}, \code{uniqueActive}, \code{unitLoad}, \code{foldForm}, \code{jump}, \code{noBranch}\\
+6. Adjustment&D&\code{stability}, \code{multiplier}, \code{drift}, \code{increasing}, \code{adjustment}, \code{basin}, \code{foldForm}, \code{spreadJump}. One-sided dynamics at the fold are text only.\\
+7. Intervention&D&\code{rescue}, \code{uniqueActive}, \code{adjustment}, \code{twoBranches}, \code{unitLoad}, \code{collision}, \code{freeze}, \code{stability}, \code{multiplier}, \code{frozen}. The text combines these to identify both infima.\\
+8. Stability radius&C&\code{common}, \code{contrast}, \code{bound}, \code{radius}, \code{finiteLoss}, \code{synchronized}, \code{simultaneous}, \code{divergence}, \code{network}, \code{wipeout}\\
+9. Capital limits&C&\code{caps}, \code{robust}, \code{survival}, \code{network}, \code{finiteLoss}, \code{wipeout}\\
+10. Separation&C&\code{separation}, \code{synchronized}\\
+Meaning of \code{a}&C&$\alpha$ in \code{gain}, \code{caps}, \code{radius}, \code{separation}. $\xi=\alpha(\ell-1)$ in \code{step}, \code{wave}, \code{bound}, \code{network}, \code{robust}, \code{synchronized}, \code{simultaneous}, \code{divergence}. $G$ in \code{finiteLoss}, \code{survival}, \code{wipeout}.\\
+Auction rows&R&\code{pairIndependent}, \code{auctionWitness}, \code{pairCommon}, \code{eightIndependent}, \code{eightMixed}, \code{replicatedWitness}\\
+Other witnesses&R&\code{dealerWitness}, \code{lossWitness}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\paragraph{Boundary of the proof.}
+Lean starts from the scaled quadratic objective, covariance inputs and competitive regression condition. The text excludes $\lambda\leq0$. Lean's \code{Market} assumes positive impact and verifies both directions there. In \code{payoff}, \code{s} and \code{z} denote $w$ and $y$. Gaussian conditioning, the probability model for binary arrivals and the construction of covariance rows from independent primitives are analytical derivations in the text. The block identity takes the variance of the weighted independent sum as input. Lean works with the clipped map, proves convergence and the three-equilibrium basins and differentiates the map at active equilibria. It verifies the local polynomial identity and the limiting jumps in mass and half-spread. The one-sided dynamics at the fold are proved in the text only. The intervention result concerns an accuracy wedge, without a model of latency technology.
+
+For the network the proofs use finite coordinate sums, a sharp absolute bound and an attaining common vector. The dimension count and spectral interpretation use elementary linear algebra in the text. The terminal capital guarantee combines the general summation bound with the attained scalar series. Balance-sheet accounting, economic interpretation and remarks about policy implementation remain outside the kernel. Some algebraic results have broader domains than their applications. The declaration \code{auction} accepts real $n$, \code{equilibrium} needs no upper bound on $\rho$, and \code{robust} does not require $s<E$.
+
+\paragraph{Numerical checks.}
+The author's \code{verify\_primary.py} checks identities, limits and examples. Independently, the referee's \code{verify\_independent.py} reconstructs covariance and order probabilities from primitives and tests the dynamics and network bounds. Its separate record, \code{independent.log}, reports 54,759 checks. These computations complement the kernel proofs.
+
+\section{Limitations and scope}
+The common error is independent of fundamentals. A dealer with a diagnostic of this error could reduce residual uncertainty. Unequal cluster sizes or quality can break the equal row sums needed for scalar pricing.
+
+Uniform benefits give a quadratic entry equation. Other distributions can move or multiply folds. Entry uses last period's participation without anticipation or learning. Quote timing and outside liquidity may affect dislocation size. Informed traders keep trading at zero conditional surplus.
+
+The liquidation model fixes exposures and omits price recovery, resolution and new funding. International applications would require holdings by jurisdiction, currencies, collateral rules and trading hours. These models identify neither freeze frequencies nor the welfare effects of technology mandates.
+
+\begin{thebibliography}{10}
+\small
+\setlength{\itemsep}{1pt}
+\bibitem{aot} Acemoglu, D., A. Ozdaglar and A. Tahbaz-Salehi (2015).
+Systemic risk and stability in financial networks. \emph{American Economic Review} 105, 564--608.
+\bibitem{ap} Admati, A. R. and P. Pfleiderer (1988).
+A theory of intraday patterns: Volume and price variability. \emph{Review of Financial Studies} 1(1), 3--40.
+\bibitem{bcw} Back, K., C. H. Cao and G. A. Willard (2000).
+Imperfect competition among informed traders. \emph{The Journal of Finance} 55(5), 2117--2155.
+\bibitem{bp} Brunnermeier, M. K. and L. H. Pedersen (2009).
+Market liquidity and funding liquidity. \emph{Review of Financial Studies} 22, 2201--2238.
+\bibitem{ck} Caball\'e, J. and M. Krishnan (1994).
+Imperfect competition in a multi-security market with risk neutrality. \emph{Econometrica} 62, 695--704.
+\bibitem{cfs} Cifuentes, R., G. Ferrucci and H. S. Shin (2005).
+Liquidity risk and contagion. \emph{Journal of the European Economic Association} 3(2--3), 556--566.
+\bibitem{dmu} Dan\'ielsson, J., R. Macrae and A. Uthemann (2022).
+Artificial intelligence and systemic risk. \emph{Journal of Banking \& Finance} 140, 106290.
+\bibitem{dow} Dow, J. (2004).
+Is liquidity self-fulfilling? \emph{The Journal of Business} 77(4), 895--908.
+\bibitem{de} Duarte, F. and T. M. Eisenbach (2021).
+Fire-sale spillovers and systemic risk. \emph{The Journal of Finance} 76(3), 1251--1294.
+\bibitem{fv} Foster, F. D. and S. Viswanathan (1996).
+Strategic trading when agents forecast the forecasts of others. \emph{Journal of Finance} 51, 1437--1478.
+\bibitem{gm} Glosten, L. R. and P. R. Milgrom (1985).
+Bid, ask and transaction prices in a specialist market with heterogeneously informed traders.
+\emph{Journal of Financial Economics} 14, 71--100.
+\bibitem{glt} Greenwood, R., A. Landier and D. Thesmar (2015).
+Vulnerable banks. \emph{Journal of Financial Economics} 115(3), 471--485.
+\bibitem{hs} Holden, C. W. and A. Subrahmanyam (1992).
+Long-lived private information and imperfect competition. \emph{Journal of Finance} 47, 247--270.
+\bibitem{kr} Kleinberg, J. and M. Raghavan (2021).
+Algorithmic monoculture and social welfare. \emph{Proceedings of the National Academy of Sciences} 118, e2018340118.
+\bibitem{kyle} Kyle, A. S. (1985).
+Continuous auctions and insider trading. \emph{Econometrica} 53, 1315--1335.
+\bibitem{pagano} Pagano, M. (1989).
+Endogenous market thinness and stock price volatility. \emph{Review of Economic Studies} 56, 269--287.
+\end{thebibliography}
+\end{document}
+

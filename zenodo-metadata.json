@@ -1,0 +1,13 @@
+{
+  "title": "Algorithmic Monoculture in Financial Markets: Price Discovery, Liquidity Freezes, and Fire Sales",
+  "version": "1.0.0",
+  "publication_date": "2026-12-17",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [{"name": "Patel, Ronak", "affiliation": "Avon Labs"}],
+  "description": "The third paper in Superintelligence and the Global Economy studies correlated forecasts in a linear auction, voluntary liquidity participation in a competitive dealer market, and synchronized deleveraging in a common-exposure network. It derives a residual information floor, a saddle-node liquidity freeze and distinct convergence and capital-preservation thresholds. The supplement includes Lean proofs and independent symbolic and numerical checks. The manuscript is licensed under CC BY 4.0 and the original software under the MIT license.",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "keywords": ["market microstructure", "algorithmic monoculture", "price discovery", "adverse selection", "systemic risk", "formal verification"],
+  "language": "eng"
+}

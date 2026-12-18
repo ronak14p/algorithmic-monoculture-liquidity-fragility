@@ -1,0 +1,52 @@
+
+=== A1 auction: projections, FOC, regression and closed forms from primitives (n=1..5) ===
+  closed forms rederived from primitives for n=1..5; checks=109
+
+=== A2 auction: global optimality, residual floor, depth, blocks, precision (symbolic) ===
+  checks=24672
+
+=== A3 auction: Monte Carlo of the Gaussian model at a numeric equilibrium ===
+  n=3,rho=0.5: lambda MC 0.1756 (exact 0.1750), V MC 0.5698 (exact 0.5714), Pi MC 0.7044 (exact 0.6999)
+  n=8,rho=1.0: lambda MC 0.1111 (exact 0.1111), V MC 0.5576 (exact 0.5556), Pi MC 0.4463 (exact 0.4444)
+  n=5,rho=0.0: lambda MC 0.5437 (exact 0.5439), V MC 0.4612 (exact 0.4615), Pi MC 0.5423 (exact 0.5439)
+
+=== A4 auction table (F=t=1, U=2) exact ===
+  n=2 rho=0: beta=1 lambda=1/5 V=3/5 Pi=4/5
+  n=2 rho=1/2: beta=1 lambda=2/11 V=7/11 Pi=8/11
+  n=2 rho=1: beta=1 lambda=1/6 V=2/3 Pi=2/3
+  n=8 rho=0: beta=1/2 lambda=2/11 V=3/11 Pi=8/11
+  n=8 rho=1/2: beta=1/2 lambda=4/29 V=13/29 Pi=16/29
+  n=8 rho=1: beta=1/2 lambda=1/9 V=5/9 Pi=4/9
+
+=== B1 dealer: Bayes quote from primitives and Monte Carlo order flow ===
+  MC P(high|buy)=0.5756 exact=0.5750
+
+=== B2 dealer: exact fixed-point diagram (symbolic + exhaustive classification) ===
+  checks=583
+
+=== B3 dealer: dynamics, basins, multiplier, fold and jump ===
+  checks=3036
+
+=== B4 dealer: numerical example and accuracy intervention ===
+  checks=514
+
+=== C1 cascade: balance sheet, spectrum, norm and sharp bound ===
+  checks=11201
+
+=== C2 cascade: radius, caps, robust solvency and separation ===
+  r=1/2: wave losses ['1/4', '1/4', '1/4', '1/4'] cumulative 1
+  r=1: wave losses ['1/4', '3/8', '9/16'] cumulative 19/16
+  checks=13824
+
+=== SUMMARY ===
+     109  A1 auction: projections, FOC, regression and closed forms from primitives (n=1..5)
+   24672  A2 auction: global optimality, residual floor, depth, blocks, precision (symbolic)
+       9  A3 auction: Monte Carlo of the Gaussian model at a numeric equilibrium
+      10  A4 auction table (F=t=1, U=2) exact
+     801  B1 dealer: Bayes quote from primitives and Monte Carlo order flow
+     583  B2 dealer: exact fixed-point diagram (symbolic + exhaustive classification)
+    3036  B3 dealer: dynamics, basins, multiplier, fold and jump
+     514  B4 dealer: numerical example and accuracy intervention
+   11201  C1 cascade: balance sheet, spectrum, norm and sharp bound
+   13824  C2 cascade: radius, caps, robust solvency and separation
+PASS 54759 independent checks
